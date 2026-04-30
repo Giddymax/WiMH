@@ -1,0 +1,9 @@
+.next
+node_modules
+out
+dist
+.env*.local
+*.tsbuildinfo
+vercel-env-pull.log
+.data
+public/uploads
