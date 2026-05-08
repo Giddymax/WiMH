@@ -832,6 +832,17 @@ textarea {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.contact-field-row {
+  align-items: end;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.contact-field-row .field {
+  margin-bottom: 0;
+}
+
 .danger {
   background: #fff7f2;
   border: 1px solid rgba(180, 35, 24, 0.24);
@@ -910,6 +921,11 @@ textarea {
   .support-forms,
   .editor-grid,
   .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-field-row {
+    align-items: stretch;
     grid-template-columns: 1fr;
   }
 

@@ -105,7 +105,7 @@ export type SiteContent = {
   gallery: string[];
   team: TeamMember[];
   faqs: Faq[];
-  contact: {
+  contact: Record<string, string> & {
     address: string;
     phone: string;
     email: string;

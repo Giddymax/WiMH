@@ -61,6 +61,13 @@ async function uploadToServer(file: File) {
 }
 
 type ProgrammeMediaField = "image" | "heroImage" | "videoUrl" | `gallery.${number}`;
+const fixedContactFields = ["address", "phone", "email", "facebook", "instagram", "linkedin", "youtube"];
+
+const formatContactLabel = (key: string) =>
+  key
+    .replace(/([A-Z])/g, " $1")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 export function AdminEditor({ activeSection, initialContent, initialSubmissions }: Props) {
   const [content, setContent] = useState(initialContent);
@@ -205,6 +212,35 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
     });
   }
 
+  function addContactField() {
+    setContent((current) => {
+      const next = structuredClone(current);
+      let index = Object.keys(next.contact).length + 1;
+      let key = `customContact${index}`;
+
+      while (Object.prototype.hasOwnProperty.call(next.contact, key)) {
+        index += 1;
+        key = `customContact${index}`;
+      }
+
+      next.contact[key] = "";
+      return next;
+    });
+  }
+
+  function removeContactField(key: string) {
+    if (fixedContactFields.includes(key)) {
+      setStatus("Core contact fields cannot be deleted. Clear the value instead.");
+      return;
+    }
+
+    setContent((current) => {
+      const next = structuredClone(current);
+      delete next.contact[key];
+      return next;
+    });
+  }
+
   async function save() {
     setSaving(true);
     setStatus("");
@@ -303,11 +339,21 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
   const contactPanel = (
     <section className="admin-panel">
       <h2>Contact</h2>
-      <div className="editor-grid">
+      <div className="editor-list">
         {Object.entries(content.contact).map(([key, value]) => (
-          <TextField key={key} label={key} path={`contact.${key}`} value={value} onChange={updateByPath} />
+          <div className="contact-field-row" key={key}>
+            <TextField label={formatContactLabel(key)} path={`contact.${key}`} value={value} onChange={updateByPath} />
+            {!fixedContactFields.includes(key) ? (
+              <button className="button ghost" onClick={() => removeContactField(key)} type="button">
+                Delete
+              </button>
+            ) : null}
+          </div>
         ))}
       </div>
+      <button className="button navy" onClick={addContactField} type="button">
+        Add contact info
+      </button>
     </section>
   );
 

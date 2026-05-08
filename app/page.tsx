@@ -12,6 +12,14 @@ import type { Article, CardItem, Involvement, Programme, Stat, VideoItem } from 
 
 export const revalidate = 300;
 
+const socialContactKeys = new Set(["facebook", "instagram", "linkedin", "youtube"]);
+
+const contactLabel = (key: string) =>
+  key
+    .replace(/([A-Z])/g, " $1")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 function StatCard({ stat }: { stat: Stat }) {
   return (
     <article className="stat-card">
@@ -88,6 +96,9 @@ function ArticleCard({ article }: { article: Article }) {
 
 export default async function HomePage() {
   const content = await getSiteContent();
+  const contactEntries = Object.entries(content.contact).filter(
+    ([key, value]) => value && !socialContactKeys.has(key)
+  );
 
   return (
     <>
@@ -332,9 +343,11 @@ export default async function HomePage() {
                 copy="We would love to hear from donors, volunteers, partners, and community leaders."
               />
               <div className="contact-list">
-                <span>Address: {content.contact.address}</span>
-                <span>Phone: {content.contact.phone}</span>
-                <span>Email: {content.contact.email}</span>
+                {contactEntries.map(([key, value]) => (
+                  <span key={key}>
+                    {contactLabel(key)}: {value}
+                  </span>
+                ))}
               </div>
             </div>
             <ContactForm />

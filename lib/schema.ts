@@ -106,5 +106,5 @@ export const siteContentSchema = z.object({
     instagram: z.string().min(0),
     linkedin: z.string().min(0),
     youtube: z.string().min(0)
-  })
+  }).catchall(z.string().min(0))
 });
