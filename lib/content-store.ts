@@ -17,13 +17,33 @@ const slugify = (value: string) =>
 
 function normalizeContent(rawContent: unknown): SiteContent {
   const incoming = rawContent && typeof rawContent === "object" ? rawContent as Partial<SiteContent> : {};
+  const incomingContact = { ...defaultContent.contact, ...incoming.contact };
+  const incomingFooter = incoming.footer || {
+    brandName: defaultContent.footer.brandName,
+    tagline: defaultContent.footer.tagline,
+    quickLinks: defaultContent.footer.quickLinks,
+    socials: [
+      { label: "Facebook", href: incomingContact.facebook },
+      { label: "Instagram", href: incomingContact.instagram },
+      { label: "LinkedIn", href: incomingContact.linkedin },
+      { label: "YouTube", href: incomingContact.youtube }
+    ],
+    adminLinks: defaultContent.footer.adminLinks
+  };
   const content: SiteContent = {
     ...defaultContent,
     ...incoming,
     hero: { ...defaultContent.hero, ...incoming.hero },
     about: { ...defaultContent.about, ...incoming.about },
     impact: { ...defaultContent.impact, ...incoming.impact },
-    contact: { ...defaultContent.contact, ...incoming.contact },
+    contact: incomingContact,
+    footer: { ...defaultContent.footer, ...incomingFooter },
+    programmePage: { ...defaultContent.programmePage, ...incoming.programmePage },
+    articlePage: { ...defaultContent.articlePage, ...incoming.articlePage },
+    supportForms: { ...defaultContent.supportForms, ...incoming.supportForms },
+    formText: { ...defaultContent.formText, ...incoming.formText },
+    navigation: incoming.navigation || defaultContent.navigation,
+    pageSections: { ...defaultContent.pageSections, ...incoming.pageSections },
     stats: incoming.stats || defaultContent.stats,
     programmes: incoming.programmes || defaultContent.programmes,
     involvement: incoming.involvement || defaultContent.involvement,

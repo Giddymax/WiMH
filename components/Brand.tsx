@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function Brand() {
+export function Brand({ name = "Who Is My Helper" }: { name?: string }) {
   return (
     <Link className="brand" href="/">
       <Image
@@ -12,7 +12,7 @@ export function Brand() {
         height={108}
         priority
       />
-      <span>Who Is My Helper</span>
+      <span>{name}</span>
     </Link>
   );
 }

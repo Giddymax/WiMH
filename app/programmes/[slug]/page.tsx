@@ -43,7 +43,7 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
 
   return (
     <>
-      <Header />
+      <Header brandName={content.footer.brandName} links={content.navigation} />
       <main>
         <section className="programme-hero">
           {isOptimizableImage(programme.heroImage || programme.image) ? (
@@ -62,11 +62,11 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
             />
           )}
           <div className="container programme-hero-copy">
-            <p className="eyebrow">Programme</p>
+            <p className="eyebrow">{content.programmePage.eyebrow}</p>
             <h1>{programme.title}</h1>
             <p>{programme.description}</p>
             <Link className="button gold" href="/#contact">
-              Support this programme
+              {content.programmePage.supportButton}
             </Link>
           </div>
         </section>
@@ -75,22 +75,19 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
           <div className="container grid-2">
             <div>
               <SectionHeading
-                eyebrow="Programme focus"
-                title="What this work makes possible."
+                eyebrow={content.programmePage.focusEyebrow}
+                title={content.programmePage.focusTitle}
                 copy={programme.body}
               />
               <Link className="button navy" href="/#programmes">
-                Back to all programmes
+                {content.programmePage.backButton}
               </Link>
             </div>
             <div className="admin-panel">
-              <h2>How to help</h2>
-              <p>
-                Donations, volunteer time, supplies, and partnerships can all be directed
-                toward this programme.
-              </p>
+              <h2>{content.programmePage.helpTitle}</h2>
+              <p>{content.programmePage.helpCopy}</p>
               <Link className="button gold" href="/#contact">
-                Contact the team
+                {content.programmePage.contactButton}
               </Link>
             </div>
           </div>
@@ -100,8 +97,8 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
           <section className="section">
             <div className="container">
               <SectionHeading
-                eyebrow="Video"
-                title={`${programme.title} in motion.`}
+                eyebrow={content.programmePage.videoEyebrow}
+                title={`${programme.title} ${content.programmePage.videoTitleSuffix}`}
               />
               <video
                 className="video-frame"
@@ -119,8 +116,8 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
           <section className="section">
             <div className="container">
               <SectionHeading
-                eyebrow="Gallery"
-                title="Images from this programme."
+                eyebrow={content.programmePage.galleryEyebrow}
+                title={content.programmePage.galleryTitle}
               />
               <div className="content-grid">
                 {programme.gallery.map((image, index) => (

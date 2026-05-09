@@ -1,36 +1,30 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { SiteContent } from "@/lib/types";
 
 type FormKind = "donation" | "volunteer" | "partner";
 
-const forms: { type: FormKind; title: string; intro: string; amount?: boolean }[] = [
-  {
-    type: "donation",
-    title: "Donate",
-    intro: "Tell us how you would like to support a programme.",
-    amount: true
-  },
-  {
-    type: "volunteer",
-    title: "Volunteer",
-    intro: "Share your availability, skills, and area of interest."
-  },
-  {
-    type: "partner",
-    title: "Partner",
-    intro: "Start a conversation about grants, supplies, training, or sponsorship."
-  }
+const formKinds: { type: FormKind; amount?: boolean }[] = [
+  { type: "donation", amount: true },
+  { type: "volunteer" },
+  { type: "partner" }
 ];
 
-export function SupportForms() {
+export function SupportForms({
+  forms,
+  text
+}: {
+  forms: SiteContent["supportForms"];
+  text: SiteContent["formText"];
+}) {
   const [status, setStatus] = useState("");
 
   async function submit(type: FormKind, event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    setStatus("Sending...");
+    setStatus(text.supportSending);
 
     const response = await fetch("/api/submissions", {
       method: "POST",
@@ -38,7 +32,7 @@ export function SupportForms() {
       body: JSON.stringify({ type, ...Object.fromEntries(formData) })
     });
 
-    setStatus(response.ok ? "Received. The team will follow up." : "Please check the form and try again.");
+    setStatus(response.ok ? text.supportSent : text.supportError);
     if (response.ok) {
       form.reset();
     }
@@ -46,34 +40,34 @@ export function SupportForms() {
 
   return (
     <div className="support-forms">
-      {forms.map((form) => (
+      {formKinds.map((form) => (
         <form className="form" key={form.type} onSubmit={(event) => submit(form.type, event)}>
-          <h3>{form.title}</h3>
-          <p>{form.intro}</p>
+          <h3>{forms[form.type].title}</h3>
+          <p>{forms[form.type].intro}</p>
           <div className="field">
-            <label htmlFor={`${form.type}-name`}>Name</label>
+            <label htmlFor={`${form.type}-name`}>{text.nameLabel}</label>
             <input id={`${form.type}-name`} name="name" required />
           </div>
           <div className="field">
-            <label htmlFor={`${form.type}-email`}>Email</label>
+            <label htmlFor={`${form.type}-email`}>{text.emailLabel}</label>
             <input id={`${form.type}-email`} name="email" required type="email" />
           </div>
           <div className="field">
-            <label htmlFor={`${form.type}-phone`}>Phone</label>
+            <label htmlFor={`${form.type}-phone`}>{text.phoneLabel}</label>
             <input id={`${form.type}-phone`} name="phone" />
           </div>
           {form.amount ? (
             <div className="field">
-              <label htmlFor={`${form.type}-amount`}>Amount or pledge</label>
+              <label htmlFor={`${form.type}-amount`}>{text.amountLabel}</label>
               <input id={`${form.type}-amount`} name="amount" />
             </div>
           ) : null}
           <div className="field">
-            <label htmlFor={`${form.type}-message`}>Message</label>
+            <label htmlFor={`${form.type}-message`}>{text.messageLabel}</label>
             <textarea id={`${form.type}-message`} name="message" required />
           </div>
           <button className="button gold" type="submit">
-            Send {form.title}
+            {forms[form.type].button}
           </button>
         </form>
       ))}

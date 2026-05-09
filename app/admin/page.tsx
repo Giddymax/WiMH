@@ -9,6 +9,8 @@ export const dynamic = "force-dynamic";
 
 const adminSections: { id: AdminSection; label: string }[] = [
   { id: "overview", label: "Overview" },
+  { id: "navigation", label: "Navigation" },
+  { id: "pageText", label: "Page Text" },
   { id: "hero", label: "Hero Content" },
   { id: "stats", label: "Stats Bar" },
   { id: "about", label: "About Section" },
@@ -23,7 +25,8 @@ const adminSections: { id: AdminSection; label: string }[] = [
   { id: "team", label: "Team" },
   { id: "faqs", label: "FAQs" },
   { id: "submissions", label: "Submissions" },
-  { id: "contact", label: "Contact Info" }
+  { id: "contact", label: "Contact Info" },
+  { id: "footer", label: "Footer" }
 ];
 
 const sectionIds = new Set(adminSections.map((section) => section.id));

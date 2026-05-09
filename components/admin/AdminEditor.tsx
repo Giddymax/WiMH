@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState, type ChangeEvent, type ReactNode } from "react";
-import type { Article, CardItem, Faq, Involvement, Partner, Programme, SiteContent, Stat, Submission, TeamMember, Testimonial, VideoItem } from "@/lib/types";
+import type { Article, CardItem, Faq, Involvement, LinkItem, Partner, Programme, SiteContent, SocialLink, Stat, Submission, TeamMember, Testimonial, VideoItem } from "@/lib/types";
 
 type Props = {
   activeSection: AdminSection;
@@ -13,6 +13,8 @@ type Props = {
 
 export type AdminSection =
   | "overview"
+  | "navigation"
+  | "pageText"
   | "hero"
   | "stats"
   | "about"
@@ -27,9 +29,26 @@ export type AdminSection =
   | "team"
   | "faqs"
   | "submissions"
-  | "contact";
+  | "contact"
+  | "footer";
 
-type ListName = "stats" | "programmes" | "values" | "impact" | "involvement" | "videos" | "articles" | "testimonials" | "partners" | "gallery" | "team" | "faqs";
+type ListName =
+  | "navigation"
+  | "stats"
+  | "programmes"
+  | "values"
+  | "impact"
+  | "involvement"
+  | "videos"
+  | "articles"
+  | "testimonials"
+  | "partners"
+  | "gallery"
+  | "team"
+  | "faqs"
+  | "footerQuickLinks"
+  | "footerSocials"
+  | "footerAdminLinks";
 
 const toSlug = (value: string) =>
   value
@@ -118,7 +137,7 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
     });
   }
 
-  function updateList<T extends Stat | CardItem | Programme | Involvement | VideoItem | Article | Testimonial | Partner | TeamMember | Faq | string>(
+  function updateList<T extends Stat | CardItem | Programme | Involvement | VideoItem | Article | Testimonial | Partner | TeamMember | Faq | SocialLink | LinkItem | string>(
     listName: ListName,
     index: number,
     value: T
@@ -135,6 +154,9 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
     setContent((current) => {
       const next = structuredClone(current);
       switch (listName) {
+        case "navigation":
+          next.navigation.push({ label: "New link", href: "#" });
+          break;
         case "stats":
           next.stats.push({ label: "New stat", value: "0", image: "" });
           break;
@@ -194,6 +216,15 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
         case "faqs":
           next.faqs.push({ question: "Question", answer: "Answer" });
           break;
+        case "footerSocials":
+          next.footer.socials.push({ label: "New social", href: "#" });
+          break;
+        case "footerQuickLinks":
+          next.footer.quickLinks.push({ label: "New link", href: "#" });
+          break;
+        case "footerAdminLinks":
+          next.footer.adminLinks.push({ label: "New link", href: "/login" });
+          break;
       }
       return next;
     });
@@ -241,6 +272,14 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
     });
   }
 
+  function clearPageSection(key: string) {
+    setContent((current) => {
+      const next = structuredClone(current);
+      next.pageSections[key] = { eyebrow: "", title: "", copy: "" };
+      return next;
+    });
+  }
+
   async function save() {
     setSaving(true);
     setStatus("");
@@ -284,6 +323,82 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
         <TextField label="Hero video URL" path="hero.heroVideo" value={content.hero.heroVideo} onChange={updateByPath} />
         <Upload label="Upload hero image" onChange={(event) => uploadImage("hero.heroImage", event)} />
         <Upload label="Upload hero video" accept="video/*" onChange={(event) => uploadImage("hero.heroVideo", event)} />
+      </div>
+    </section>
+  );
+
+  const navigationPanel = (
+    <ListEditor title="Navigation Links" listName="navigation" items={content.navigation} addItem={addItem} removeItem={removeItem}>
+      {(item, index) => (
+        <LinkItemEditor item={item} onChange={(next) => updateList("navigation", index, next)} />
+      )}
+    </ListEditor>
+  );
+
+  const pageTextPanel = (
+    <section className="admin-panel">
+      <h2>Page Text</h2>
+      <div className="editor-list">
+        {Object.entries(content.pageSections).map(([key, section]) => (
+          <div className="admin-panel" key={key}>
+            <h3>{formatContactLabel(key)}</h3>
+            <div className="editor-grid">
+              <TextField label="Eyebrow" path={`pageSections.${key}.eyebrow`} value={section.eyebrow} onChange={updateByPath} />
+              <TextField label="Title" path={`pageSections.${key}.title`} value={section.title} onChange={updateByPath} />
+              <TextField label="Copy" path={`pageSections.${key}.copy`} value={section.copy} onChange={updateByPath} textarea />
+            </div>
+            <button className="button ghost" onClick={() => clearPageSection(key)} type="button">
+              Delete visible text
+            </button>
+          </div>
+        ))}
+      </div>
+      <div className="admin-panel">
+        <h3>Programme Pages</h3>
+        <div className="editor-grid">
+          <TextField label="Hero eyebrow" path="programmePage.eyebrow" value={content.programmePage.eyebrow} onChange={updateByPath} />
+          <TextField label="Support button" path="programmePage.supportButton" value={content.programmePage.supportButton} onChange={updateByPath} />
+          <TextField label="Focus eyebrow" path="programmePage.focusEyebrow" value={content.programmePage.focusEyebrow} onChange={updateByPath} />
+          <TextField label="Focus title" path="programmePage.focusTitle" value={content.programmePage.focusTitle} onChange={updateByPath} />
+          <TextField label="Back button" path="programmePage.backButton" value={content.programmePage.backButton} onChange={updateByPath} />
+          <TextField label="Help title" path="programmePage.helpTitle" value={content.programmePage.helpTitle} onChange={updateByPath} />
+          <TextField label="Help copy" path="programmePage.helpCopy" value={content.programmePage.helpCopy} onChange={updateByPath} textarea />
+          <TextField label="Contact button" path="programmePage.contactButton" value={content.programmePage.contactButton} onChange={updateByPath} />
+          <TextField label="Video eyebrow" path="programmePage.videoEyebrow" value={content.programmePage.videoEyebrow} onChange={updateByPath} />
+          <TextField label="Video title suffix" path="programmePage.videoTitleSuffix" value={content.programmePage.videoTitleSuffix} onChange={updateByPath} />
+          <TextField label="Gallery eyebrow" path="programmePage.galleryEyebrow" value={content.programmePage.galleryEyebrow} onChange={updateByPath} />
+          <TextField label="Gallery title" path="programmePage.galleryTitle" value={content.programmePage.galleryTitle} onChange={updateByPath} />
+        </div>
+      </div>
+      <div className="admin-panel">
+        <h3>Article Pages</h3>
+        <div className="editor-grid">
+          <TextField label="Body title" path="articlePage.bodyTitle" value={content.articlePage.bodyTitle} onChange={updateByPath} />
+          <TextField label="Back button" path="articlePage.backButton" value={content.articlePage.backButton} onChange={updateByPath} />
+        </div>
+      </div>
+      <div className="admin-panel">
+        <h3>Support Forms</h3>
+        <div className="editor-list">
+          {Object.entries(content.supportForms).map(([key, form]) => (
+            <div className="admin-panel" key={key}>
+              <h3>{formatContactLabel(key)}</h3>
+              <div className="editor-grid">
+                <TextField label="Title" path={`supportForms.${key}.title`} value={form.title} onChange={updateByPath} />
+                <TextField label="Intro" path={`supportForms.${key}.intro`} value={form.intro} onChange={updateByPath} textarea />
+                <TextField label="Button" path={`supportForms.${key}.button`} value={form.button} onChange={updateByPath} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="admin-panel">
+        <h3>Form Labels and Messages</h3>
+        <div className="editor-grid">
+          {Object.entries(content.formText).map(([key, value]) => (
+            <TextField key={key} label={formatContactLabel(key)} path={`formText.${key}`} value={value} onChange={updateByPath} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -357,8 +472,38 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
     </section>
   );
 
+  const footerPanel = (
+    <div className="editor-list">
+      <section className="admin-panel">
+        <h2>Footer Text</h2>
+        <div className="editor-grid">
+          <TextField label="Brand name" path="footer.brandName" value={content.footer.brandName} onChange={updateByPath} />
+          <TextField label="Tagline" path="footer.tagline" value={content.footer.tagline} onChange={updateByPath} />
+        </div>
+      </section>
+      <ListEditor title="Footer Quick Links" listName="footerQuickLinks" items={content.footer.quickLinks} addItem={addItem} removeItem={removeItem}>
+        {(item, index) => (
+          <LinkItemEditor item={item} onChange={(next) => updateList("footerQuickLinks", index, next)} />
+        )}
+      </ListEditor>
+      <SocialButtonsEditor
+        items={content.footer.socials}
+        addItem={() => addItem("footerSocials")}
+        removeItem={(index) => removeItem("footerSocials", index)}
+        updateItem={(index, next) => updateList("footerSocials", index, next)}
+      />
+      <ListEditor title="Footer Admin Links" listName="footerAdminLinks" items={content.footer.adminLinks} addItem={addItem} removeItem={removeItem}>
+        {(item, index) => (
+          <LinkItemEditor item={item} onChange={(next) => updateList("footerAdminLinks", index, next)} />
+        )}
+      </ListEditor>
+    </div>
+  );
+
   const sectionPanel: Record<AdminSection, ReactNode> = {
     overview: overviewPanel,
+    navigation: navigationPanel,
+    pageText: pageTextPanel,
     hero: heroPanel,
     stats: (
       <ListEditor title="Stats" listName="stats" items={content.stats} addItem={addItem} removeItem={removeItem}>
@@ -445,7 +590,8 @@ export function AdminEditor({ activeSection, initialContent, initialSubmissions 
       </ListEditor>
     ),
     submissions: submissionsPanel,
-    contact: contactPanel
+    contact: contactPanel,
+    footer: footerPanel
   };
 
   return (
@@ -475,6 +621,8 @@ function Metric({ label, value }: { label: string; value: number }) {
 
 function getList(content: SiteContent, listName: ListName) {
   switch (listName) {
+    case "navigation":
+      return content.navigation;
     case "stats":
       return content.stats;
     case "programmes":
@@ -499,6 +647,12 @@ function getList(content: SiteContent, listName: ListName) {
       return content.team;
     case "faqs":
       return content.faqs;
+    case "footerQuickLinks":
+      return content.footer.quickLinks;
+    case "footerSocials":
+      return content.footer.socials;
+    case "footerAdminLinks":
+      return content.footer.adminLinks;
   }
 }
 
@@ -821,5 +975,63 @@ function FaqEditor({ item, onChange }: { item: Faq; onChange: (item: Faq) => voi
       <InlineField label="Question" value={item.question} onChange={(question) => onChange({ ...item, question })} />
       <InlineField label="Answer" value={item.answer} onChange={(answer) => onChange({ ...item, answer })} textarea />
     </div>
+  );
+}
+
+function LinkItemEditor({ item, onChange }: { item: LinkItem; onChange: (item: LinkItem) => void }) {
+  return (
+    <div className="editor-grid">
+      <InlineField label="Label" value={item.label} onChange={(label) => onChange({ ...item, label })} />
+      <InlineField label="Link" value={item.href} onChange={(href) => onChange({ ...item, href })} />
+    </div>
+  );
+}
+
+function SocialButtonsEditor({
+  items,
+  addItem,
+  removeItem,
+  updateItem
+}: {
+  items: SocialLink[];
+  addItem: () => void;
+  removeItem: (index: number) => void;
+  updateItem: (index: number, item: SocialLink) => void;
+}) {
+  const [editingIndex, setEditingIndex] = useState<number | null>(items.length ? 0 : null);
+
+  return (
+    <section className="admin-panel">
+      <h2>Footer Social Buttons</h2>
+      <div className="editor-list">
+        {items.map((item, index) => (
+          <div className="admin-panel" key={`${item.label}-${index}`}>
+            <div className="admin-row">
+              <div>
+                <strong>{item.label}</strong>
+                <p>{item.href}</p>
+              </div>
+              <div className="button-row">
+                <button className="button navy" onClick={() => setEditingIndex(editingIndex === index ? null : index)} type="button">
+                  Edit
+                </button>
+                <button className="button ghost" onClick={() => removeItem(index)} type="button">
+                  Delete
+                </button>
+              </div>
+            </div>
+            {editingIndex === index ? (
+              <div className="editor-grid">
+                <InlineField label="Button label" value={item.label} onChange={(label) => updateItem(index, { ...item, label })} />
+                <InlineField label="Button link" value={item.href} onChange={(href) => updateItem(index, { ...item, href })} />
+              </div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      <button className="button navy" onClick={addItem} type="button">
+        + Add Socials
+      </button>
+    </section>
   );
 }

@@ -832,6 +832,25 @@ textarea {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.admin-row {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.admin-row p {
+  color: var(--muted);
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .contact-field-row {
   align-items: end;
   display: grid;
@@ -927,6 +946,11 @@ textarea {
   .contact-field-row {
     align-items: stretch;
     grid-template-columns: 1fr;
+  }
+
+  .admin-row {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .stat-card {

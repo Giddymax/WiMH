@@ -212,6 +212,81 @@ export const defaultContent: SiteContent = {
       answer: "Yes. We welcome grants, supplies, training support, and programme partnerships."
     }
   ],
+  navigation: [
+    { label: "About", href: "#about" },
+    { label: "Programmes", href: "#programmes" },
+    { label: "Impact", href: "#impact" },
+    { label: "Media", href: "#media" },
+    { label: "Articles", href: "#articles" },
+    { label: "Contact", href: "#contact" }
+  ],
+  pageSections: {
+    about: {
+      eyebrow: "About",
+      title: "Ghana-rooted help, delivered with dignity.",
+      copy: ""
+    },
+    programmes: {
+      eyebrow: "Programmes",
+      title: "Focused programmes for practical change.",
+      copy: "Each programme is designed to respond to real community needs while preserving dignity and hope."
+    },
+    impact: {
+      eyebrow: "Impact",
+      title: "Measured in lives strengthened.",
+      copy: "The numbers tell one part of a deeper human story."
+    },
+    involved: {
+      eyebrow: "Get involved",
+      title: "There is a place for every helping hand.",
+      copy: "Support through giving, volunteering, partnership, or sharing what you have."
+    },
+    support: {
+      eyebrow: "Support",
+      title: "Donate, volunteer, or partner with the team.",
+      copy: "Every form goes straight to the admin dashboard so the team can follow up."
+    },
+    testimonials: {
+      eyebrow: "Voices",
+      title: "What people say about the work.",
+      copy: ""
+    },
+    media: {
+      eyebrow: "Media",
+      title: "Stories in motion.",
+      copy: "Videos, updates, and moments from the communities we serve."
+    },
+    articles: {
+      eyebrow: "Articles and posts",
+      title: "Latest stories and updates.",
+      copy: "Field notes, announcements, and reflections from Who Is My Helper."
+    },
+    gallery: {
+      eyebrow: "Gallery",
+      title: "Moments from the field.",
+      copy: ""
+    },
+    team: {
+      eyebrow: "Team",
+      title: "People coordinating the work.",
+      copy: ""
+    },
+    partners: {
+      eyebrow: "Partners",
+      title: "Built with community.",
+      copy: ""
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Common questions.",
+      copy: ""
+    },
+    contact: {
+      eyebrow: "Contact",
+      title: "Reach out to Who Is My Helper.",
+      copy: "We would love to hear from donors, volunteers, partners, and community leaders."
+    }
+  },
   contact: {
     address: "Accra, Ghana",
     phone: "+233 XX XXX XXXX",
@@ -220,5 +295,72 @@ export const defaultContent: SiteContent = {
     instagram: "#",
     linkedin: "#",
     youtube: "#"
+  },
+  footer: {
+    brandName: "Who Is My Helper",
+    tagline: "Supporting Lives, Empowering Futures",
+    quickLinks: [
+      { label: "About", href: "#about" },
+      { label: "Programmes", href: "#programmes" },
+      { label: "Contact", href: "#contact" }
+    ],
+    socials: [
+      { label: "Facebook", href: "#" },
+      { label: "Instagram", href: "#" },
+      { label: "LinkedIn", href: "#" },
+      { label: "YouTube", href: "#" }
+    ],
+    adminLinks: [
+      { label: "Admin login", href: "/login" }
+    ]
+  },
+  programmePage: {
+    eyebrow: "Programme",
+    supportButton: "Support this programme",
+    focusEyebrow: "Programme focus",
+    focusTitle: "What this work makes possible.",
+    backButton: "Back to all programmes",
+    helpTitle: "How to help",
+    helpCopy: "Donations, volunteer time, supplies, and partnerships can all be directed toward this programme.",
+    contactButton: "Contact the team",
+    videoEyebrow: "Video",
+    videoTitleSuffix: "in motion.",
+    galleryEyebrow: "Gallery",
+    galleryTitle: "Images from this programme."
+  },
+  articlePage: {
+    bodyTitle: "Story",
+    backButton: "Back to articles"
+  },
+  supportForms: {
+    donation: {
+      title: "Donate",
+      intro: "Tell us how you would like to support a programme.",
+      button: "Send Donate"
+    },
+    volunteer: {
+      title: "Volunteer",
+      intro: "Share your availability, skills, and area of interest.",
+      button: "Send Volunteer"
+    },
+    partner: {
+      title: "Partner",
+      intro: "Start a conversation about grants, supplies, training, or sponsorship.",
+      button: "Send Partner"
+    }
+  },
+  formText: {
+    nameLabel: "Name",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
+    amountLabel: "Amount or pledge",
+    subjectLabel: "Subject",
+    messageLabel: "Message",
+    contactSubmit: "Send Message",
+    sending: "Sending...",
+    supportSending: "Sending...",
+    supportSent: "Received. The team will follow up.",
+    supportError: "Please check the form and try again.",
+    fallbackError: "Something went wrong."
   }
 };

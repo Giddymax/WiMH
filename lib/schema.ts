@@ -22,6 +22,28 @@ const programmeSchema = cardSchema.extend({
   gallery: z.array(imageString)
 });
 
+const socialLinkSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(0)
+});
+
+const linkItemSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1)
+});
+
+const sectionCopySchema = z.object({
+  eyebrow: z.string().min(0),
+  title: z.string().min(0),
+  copy: z.string().min(0)
+});
+
+const supportFormCopySchema = z.object({
+  title: z.string().min(0),
+  intro: z.string().min(0),
+  button: z.string().min(0)
+});
+
 export const siteContentSchema = z.object({
   hero: z.object({
     headline: z.string().min(1).max(80),
@@ -98,6 +120,8 @@ export const siteContentSchema = z.object({
       answer: z.string().min(1)
     })
   ),
+  navigation: z.array(linkItemSchema),
+  pageSections: z.record(sectionCopySchema),
   contact: z.object({
     address: z.string().min(1),
     phone: z.string().min(1),
@@ -106,5 +130,49 @@ export const siteContentSchema = z.object({
     instagram: z.string().min(0),
     linkedin: z.string().min(0),
     youtube: z.string().min(0)
-  }).catchall(z.string().min(0))
+  }).catchall(z.string().min(0)),
+  footer: z.object({
+    brandName: z.string().min(0),
+    tagline: z.string().min(0),
+    quickLinks: z.array(linkItemSchema),
+    socials: z.array(socialLinkSchema),
+    adminLinks: z.array(linkItemSchema)
+  }),
+  programmePage: z.object({
+    eyebrow: z.string().min(0),
+    supportButton: z.string().min(0),
+    focusEyebrow: z.string().min(0),
+    focusTitle: z.string().min(0),
+    backButton: z.string().min(0),
+    helpTitle: z.string().min(0),
+    helpCopy: z.string().min(0),
+    contactButton: z.string().min(0),
+    videoEyebrow: z.string().min(0),
+    videoTitleSuffix: z.string().min(0),
+    galleryEyebrow: z.string().min(0),
+    galleryTitle: z.string().min(0)
+  }),
+  articlePage: z.object({
+    bodyTitle: z.string().min(0),
+    backButton: z.string().min(0)
+  }),
+  supportForms: z.object({
+    donation: supportFormCopySchema,
+    volunteer: supportFormCopySchema,
+    partner: supportFormCopySchema
+  }),
+  formText: z.object({
+    nameLabel: z.string().min(0),
+    emailLabel: z.string().min(0),
+    phoneLabel: z.string().min(0),
+    amountLabel: z.string().min(0),
+    subjectLabel: z.string().min(0),
+    messageLabel: z.string().min(0),
+    contactSubmit: z.string().min(0),
+    sending: z.string().min(0),
+    supportSending: z.string().min(0),
+    supportSent: z.string().min(0),
+    supportError: z.string().min(0),
+    fallbackError: z.string().min(0)
+  })
 });

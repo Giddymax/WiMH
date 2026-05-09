@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <Header />
+      <Header brandName={content.footer.brandName} links={content.navigation} />
       <main>
         <section className="programme-hero">
           {isOptimizableImage(article.image) ? (
@@ -59,11 +59,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="container">
             <SectionHeading
               eyebrow={article.publishedAt}
-              title="Story"
+              title={content.articlePage.bodyTitle}
               copy={article.body}
             />
             <Link className="button navy" href="/#articles">
-              Back to articles
+              {content.articlePage.backButton}
             </Link>
           </div>
         </section>

@@ -8,7 +8,7 @@ import { isOptimizableImage, MediaImage } from "@/components/MediaImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SupportForms } from "@/components/SupportForms";
 import { getSiteContent } from "@/lib/content-store";
-import type { Article, CardItem, Involvement, Programme, Stat, VideoItem } from "@/lib/types";
+import type { Article, CardItem, Involvement, Programme, SectionCopy, Stat, VideoItem } from "@/lib/types";
 
 export const revalidate = 300;
 
@@ -96,13 +96,14 @@ function ArticleCard({ article }: { article: Article }) {
 
 export default async function HomePage() {
   const content = await getSiteContent();
+  const section = (key: string): SectionCopy => content.pageSections[key] || { eyebrow: "", title: "", copy: "" };
   const contactEntries = Object.entries(content.contact).filter(
     ([key, value]) => value && !socialContactKeys.has(key)
   );
 
   return (
     <>
-      <Header />
+      <Header brandName={content.footer.brandName} links={content.navigation} />
       <main>
         <section className="hero" id="home">
           {content.hero.heroVideo ? (
@@ -146,9 +147,9 @@ export default async function HomePage() {
           <div className="container grid-2">
             <div>
               <SectionHeading
-                eyebrow="About"
-                title="Ghana-rooted help, delivered with dignity."
-                copy={content.about.story}
+                eyebrow={section("about").eyebrow}
+                title={section("about").title}
+                copy={section("about").copy || content.about.story}
               />
               <div className="mission-box">
                 <h3>Mission</h3>
@@ -170,9 +171,9 @@ export default async function HomePage() {
         <section className="section" id="programmes">
           <div className="container">
             <SectionHeading
-              eyebrow="Programmes"
-              title="Focused programmes for practical change."
-              copy="Each programme is designed to respond to real community needs while preserving dignity and hope."
+              eyebrow={section("programmes").eyebrow}
+              title={section("programmes").title}
+              copy={section("programmes").copy}
             />
             <div className="card-grid">
               {content.programmes.map((programme) => (
@@ -185,9 +186,9 @@ export default async function HomePage() {
         <section className="section impact" id="impact">
           <div className="container">
             <SectionHeading
-              eyebrow="Impact"
-              title="Measured in lives strengthened."
-              copy="The numbers tell one part of a deeper human story."
+              eyebrow={section("impact").eyebrow}
+              title={section("impact").title}
+              copy={section("impact").copy}
             />
             <div className="impact-grid">
               {content.impact.numbers.map((stat) => (
@@ -205,9 +206,9 @@ export default async function HomePage() {
         <section className="section" id="involved">
           <div className="container">
             <SectionHeading
-              eyebrow="Get involved"
-              title="There is a place for every helping hand."
-              copy="Support through giving, volunteering, partnership, or sharing what you have."
+              eyebrow={section("involved").eyebrow}
+              title={section("involved").title}
+              copy={section("involved").copy}
             />
             <div className="card-grid">
               {content.involvement.map((item) => (
@@ -220,19 +221,20 @@ export default async function HomePage() {
         <section className="section" id="support">
           <div className="container">
             <SectionHeading
-              eyebrow="Support"
-              title="Donate, volunteer, or partner with the team."
-              copy="Every form goes straight to the admin dashboard so the team can follow up."
+              eyebrow={section("support").eyebrow}
+              title={section("support").title}
+              copy={section("support").copy}
             />
-            <SupportForms />
+            <SupportForms forms={content.supportForms} text={content.formText} />
           </div>
         </section>
 
         <section className="section" id="testimonials">
           <div className="container">
             <SectionHeading
-              eyebrow="Voices"
-              title="What people say about the work."
+              eyebrow={section("testimonials").eyebrow}
+              title={section("testimonials").title}
+              copy={section("testimonials").copy}
             />
             <div className="card-grid">
               {content.testimonials.map((item) => (
@@ -250,9 +252,9 @@ export default async function HomePage() {
         <section className="section" id="media">
           <div className="container">
             <SectionHeading
-              eyebrow="Media"
-              title="Stories in motion."
-              copy="Videos, updates, and moments from the communities we serve."
+              eyebrow={section("media").eyebrow}
+              title={section("media").title}
+              copy={section("media").copy}
             />
             <div className="video-grid">
               {content.videos.map((video) => (
@@ -265,9 +267,9 @@ export default async function HomePage() {
         <section className="section" id="articles">
           <div className="container">
             <SectionHeading
-              eyebrow="Articles and posts"
-              title="Latest stories and updates."
-              copy="Field notes, announcements, and reflections from Who Is My Helper."
+              eyebrow={section("articles").eyebrow}
+              title={section("articles").title}
+              copy={section("articles").copy}
             />
             <div className="content-grid">
               {content.articles.map((article) => (
@@ -279,7 +281,7 @@ export default async function HomePage() {
 
         <section className="section" id="gallery">
           <div className="container">
-            <SectionHeading eyebrow="Gallery" title="Moments from the field." />
+            <SectionHeading eyebrow={section("gallery").eyebrow} title={section("gallery").title} copy={section("gallery").copy} />
             <div className="content-grid">
               {content.gallery.map((image, index) => (
                 <article className="card" key={`${image}-${index}`}>
@@ -292,7 +294,7 @@ export default async function HomePage() {
 
         <section className="section" id="team">
           <div className="container">
-            <SectionHeading eyebrow="Team" title="People coordinating the work." />
+            <SectionHeading eyebrow={section("team").eyebrow} title={section("team").title} copy={section("team").copy} />
             <div className="card-grid">
               {content.team.map((member) => (
                 <article className="card" key={member.name}>
@@ -308,7 +310,7 @@ export default async function HomePage() {
 
         <section className="section" id="partners">
           <div className="container">
-            <SectionHeading eyebrow="Partners" title="Built with community." />
+            <SectionHeading eyebrow={section("partners").eyebrow} title={section("partners").title} copy={section("partners").copy} />
             <div className="card-grid">
               {content.partners.map((partner) => (
                 <Link className="card card-link" href={partner.url} key={partner.name}>
@@ -322,7 +324,7 @@ export default async function HomePage() {
 
         <section className="section" id="faq">
           <div className="container">
-            <SectionHeading eyebrow="FAQ" title="Common questions." />
+            <SectionHeading eyebrow={section("faq").eyebrow} title={section("faq").title} copy={section("faq").copy} />
             <div className="editor-list">
               {content.faqs.map((faq) => (
                 <article className="mission-box" key={faq.question}>
@@ -338,9 +340,9 @@ export default async function HomePage() {
           <div className="container contact-grid">
             <div>
               <SectionHeading
-                eyebrow="Contact"
-                title="Reach out to Who Is My Helper."
-                copy="We would love to hear from donors, volunteers, partners, and community leaders."
+                eyebrow={section("contact").eyebrow}
+                title={section("contact").title}
+                copy={section("contact").copy}
               />
               <div className="contact-list">
                 {contactEntries.map(([key, value]) => (
@@ -350,7 +352,7 @@ export default async function HomePage() {
                 ))}
               </div>
             </div>
-            <ContactForm />
+            <ContactForm text={content.formText} />
           </div>
         </section>
       </main>
@@ -365,25 +367,32 @@ export default async function HomePage() {
               width={132}
               height={132}
             />
-            <strong>Who Is My Helper</strong>
-            <p>Supporting Lives, Empowering Futures</p>
+            <strong>{content.footer.brandName}</strong>
+            <p>{content.footer.tagline}</p>
           </div>
           <div>
             <strong>Quick links</strong>
-            <Link href="#about">About</Link>
-            <Link href="#programmes">Programmes</Link>
-            <Link href="#contact">Contact</Link>
+            {content.footer.quickLinks.map((link) => (
+              <Link href={link.href} key={`${link.label}-${link.href}`}>
+                {link.label}
+              </Link>
+            ))}
           </div>
           <div>
             <strong>Socials</strong>
-            <Link href={content.contact.facebook}>Facebook</Link>
-            <Link href={content.contact.instagram}>Instagram</Link>
-            <Link href={content.contact.linkedin}>LinkedIn</Link>
-            <Link href={content.contact.youtube}>YouTube</Link>
+            {content.footer.socials.map((social) => (
+              <Link href={social.href || "#"} key={social.label}>
+                {social.label}
+              </Link>
+            ))}
           </div>
           <div>
             <strong>Admin</strong>
-            <Link href="/login">Admin login</Link>
+            {content.footer.adminLinks.map((link) => (
+              <Link href={link.href} key={`${link.label}-${link.href}`}>
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </footer>

@@ -65,6 +65,28 @@ export type Faq = {
   answer: string;
 };
 
+export type SocialLink = {
+  label: string;
+  href: string;
+};
+
+export type LinkItem = {
+  label: string;
+  href: string;
+};
+
+export type SectionCopy = {
+  eyebrow: string;
+  title: string;
+  copy: string;
+};
+
+export type SupportFormCopy = {
+  title: string;
+  intro: string;
+  button: string;
+};
+
 export type Submission = {
   id: string;
   type: "donation" | "volunteer" | "partner" | "contact";
@@ -105,6 +127,8 @@ export type SiteContent = {
   gallery: string[];
   team: TeamMember[];
   faqs: Faq[];
+  navigation: LinkItem[];
+  pageSections: Record<string, SectionCopy>;
   contact: Record<string, string> & {
     address: string;
     phone: string;
@@ -113,6 +137,46 @@ export type SiteContent = {
     instagram: string;
     linkedin: string;
     youtube: string;
+  };
+  footer: {
+    brandName: string;
+    tagline: string;
+    quickLinks: LinkItem[];
+    socials: SocialLink[];
+    adminLinks: LinkItem[];
+  };
+  programmePage: {
+    eyebrow: string;
+    supportButton: string;
+    focusEyebrow: string;
+    focusTitle: string;
+    backButton: string;
+    helpTitle: string;
+    helpCopy: string;
+    contactButton: string;
+    videoEyebrow: string;
+    videoTitleSuffix: string;
+    galleryEyebrow: string;
+    galleryTitle: string;
+  };
+  articlePage: {
+    bodyTitle: string;
+    backButton: string;
+  };
+  supportForms: Record<"donation" | "volunteer" | "partner", SupportFormCopy>;
+  formText: {
+    nameLabel: string;
+    emailLabel: string;
+    phoneLabel: string;
+    amountLabel: string;
+    subjectLabel: string;
+    messageLabel: string;
+    contactSubmit: string;
+    sending: string;
+    supportSending: string;
+    supportSent: string;
+    supportError: string;
+    fallbackError: string;
   };
 };
 
